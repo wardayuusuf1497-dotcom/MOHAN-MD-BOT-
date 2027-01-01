@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MOHAN MD BOT PAIRING</title>
+<style>
+body {
+  background: #090914;
+  color: white;
+  font-family: Arial, sans-serif;
+  text-align: center;
+  padding: 35px 15px;
+}
+.container {
+  max-width: 400px;
+  margin: auto;
+  padding: 25px;
+  background: #17172b;
+  border-radius: 18px;
+  border: 1px solid #8b5cf6;
+}
+h1 { color: #b58aff; }
+input, button {
+  width: 100%;
+  padding: 14px;
+  margin-top: 15px;
+  border-radius: 9px;
+  border: none;
+  box-sizing: border-box;
+}
+button {
+  background: #8b5cf6;
+  color: white;
+  font-weight: bold;
+  cursor: pointer;
+}
+#result { margin-top: 20px; font-size: 22px; }
+</style>
+</head>
+<body>
+<div class="container">
+<h1>👑 MOHAN MD BOT</h1>
+<p>WhatsApp Pairing System</p>
+<input id="number" placeholder="Enter number with country code">
+<button onclick="getCode()">GET PAIRING CODE</button>
+<div id="result"></div>
+</div>
+
+<script>
+async function getCode() {
+  const number = document.getElementById("number").value;
+  const result = document.getElementById("result");
+
+  result.innerText = "Please wait...";
+
+  try {
+    const response = await fetch("/pair", {
+      method: "POST",
+      headers: {"Content-Type": "application/json"},
+      body: JSON.stringify({number})
+    });
+
+    const data = await response.json();
+
+    result.innerText = data.code
+      ? "PAIRING CODE: " + data.code
+      : data.error || "Error";
+  } catch {
+    result.innerText = "Connection error";
+  }
+}
+</script>
+</body>
+</html>
