@@ -1,7 +1,8 @@
-# MOHAN-MD-BOT-
+# MOHAN-MD-BOT-2027
 🔥 MOHAN-MD-BOT-2027
 <p align="center">
-  <img src=" Official MOHAN MD BOT Logo " width="350"/>
+  <img src="mohan-md-bot.png" width="350"/>
+</p>
 </p>
 <p align="center">
   <b>🤖 MOHAN-MD-BOT-2027 WhatsApp Bot</b>
